@@ -1,0 +1,16 @@
+**/node_modules
+**/.next
+**/dist
+**/build
+**/coverage
+**/.git
+**/.github
+**/.vscode
+**/.idea
+**/.env
+**/.env.*
+!**/.env.example
+**/*.log
+**/playwright-report
+**/test-results
+docs/
