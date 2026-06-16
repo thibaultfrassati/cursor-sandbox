@@ -1,0 +1,18 @@
+# Gitleaks configuration — détection de secrets (utilisée en CI et en pre-commit).
+# Étend les règles par défaut maintenues en amont.
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Chemins/fichiers volontairement exemptés (placeholders, pas de secrets réels)."
+paths = [
+  '''\.env\.example$''',
+  '''(^|/)README\.md$''',
+  '''(^|/)docs/.*\.md$''',
+  '''(^|/)SECURITY\.md$''',
+]
+# Placeholders explicites tolérés (ne sont pas de vrais secrets).
+regexes = [
+  '''CHANGE_ME''',
+  '''<[A-Z0-9_]+>''',
+]

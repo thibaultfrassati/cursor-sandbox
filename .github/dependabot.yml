@@ -1,0 +1,26 @@
+version: 2
+updates:
+  # Dépendances applicatives (npm). Le manifest sera détecté dès l'ajout de package.json.
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 10
+    labels:
+      - "dependencies"
+      - "security"
+    groups:
+      # Regroupe les MAJ mineures/patch pour réduire le bruit ; les majeures restent isolées.
+      minor-and-patch:
+        update-types:
+          - "minor"
+          - "patch"
+
+  # Actions GitHub (chaîne d'approvisionnement CI).
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    labels:
+      - "ci"
+      - "security"
