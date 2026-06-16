@@ -9,7 +9,7 @@ aligned with OWASP Top 10:2021 and assumes a Node.js/Next.js style stack.
 - [x] CI scans committed secrets with Gitleaks.
 - [x] CI prepares CodeQL SAST for JavaScript and TypeScript sources.
 - [x] CI reviews dependency changes and blocks moderate or higher severity
-  vulnerable additions.
+      vulnerable additions.
 - [x] CI runs `npm audit` when an npm lockfile exists.
 - [x] CI generates a CycloneDX SBOM when an npm lockfile exists.
 - [x] Dependabot is configured for GitHub Actions and npm manifests.
@@ -19,10 +19,10 @@ aligned with OWASP Top 10:2021 and assumes a Node.js/Next.js style stack.
 - [ ] Add CSRF protection for browser-initiated state-changing requests.
 - [ ] Add rate limiting and anti-bruteforce protection to auth and write paths.
 - [ ] Configure CSP, HSTS, X-Content-Type-Options, Referrer-Policy, and frame
-  embedding protections in the application HTTP layer.
+      embedding protections in the application HTTP layer.
 - [ ] Redact PII, credentials, cookies, and tokens from logs.
 - [ ] Load production secrets from Doppler, Vault, or a cloud secret manager via
-  OIDC or another short-lived identity mechanism.
+      OIDC or another short-lived identity mechanism.
 
 ## Endpoint security rules
 

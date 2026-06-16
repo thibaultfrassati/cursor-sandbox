@@ -1,5 +1,6 @@
 # cursor-sandbox
-Repository for Cursor. Sandbox to test AI 
+
+Repository for Cursor. Sandbox to test AI
 
 ## Security baseline
 
