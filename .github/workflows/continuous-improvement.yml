@@ -1,0 +1,55 @@
+name: Continuous Improvement (agent 06)
+
+on:
+  schedule:
+    - cron: '0 6 * * 1' # tous les lundis 06h00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  outdated-report:
+    name: Outdated dependencies report
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 9.15.0
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: '.nvmrc'
+          cache: 'pnpm'
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Outdated table
+        id: outdated
+        run: |
+          {
+            echo 'report<<EOF'
+            pnpm -r outdated || true
+            echo 'EOF'
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Job Summary
+        run: |
+          {
+            echo '## 🔄 Dependencies report'
+            echo ''
+            echo '```'
+            echo "${{ steps.outdated.outputs.report }}"
+            echo '```'
+            echo ''
+            echo "> Ce rapport est produit par l'agent 06 — Amélioration continue."
+            echo "> Étape suivante : ouvrir une PR de mise à jour via Renovate ou \`pnpm update\`."
+          } >> "$GITHUB_STEP_SUMMARY"
