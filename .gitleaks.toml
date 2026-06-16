@@ -1,0 +1,28 @@
+# Gitleaks configuration — détection de secrets en clair
+# Étend le jeu de règles par défaut de gitleaks et ajoute des garde-fous repo.
+# Doc: https://github.com/gitleaks/gitleaks
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Chemins et valeurs non sensibles à ignorer"
+paths = [
+  '''\.env\.example$''',
+  '''(^|/)(README|SECURITY|CHANGELOG)\.md$''',
+  '''(^|/)docs/''',
+  '''(^|/)examples/''',
+]
+# Valeurs placeholder explicites (jamais de vrais secrets)
+regexes = [
+  '''CHANGE_ME''',
+  '''your-[a-z-]+-here''',
+  '''example\.com''',
+]
+
+# Règle additionnelle: détecter un AUTH_SECRET committé par erreur
+[[rules]]
+id = "authjs-secret"
+description = "Auth.js/NextAuth secret committé en clair"
+regex = '''(?i)(AUTH_SECRET|NEXTAUTH_SECRET)\s*=\s*['"]?[A-Za-z0-9+/=]{16,}['"]?'''
+tags = ["secret", "authjs"]
