@@ -1,0 +1,32 @@
+---
+description: Piliers techniques et standards du projet (sécurité, CI/CD, observabilité, amélioration continue)
+alwaysApply: true
+---
+
+# Standards du projet (à respecter par tout agent)
+
+## Stack de référence
+- Monorepo : pnpm + Turborepo.
+- Front : Next.js (App Router) + React + TypeScript (strict) + Tailwind.
+- API Node : NestJS (ou tRPC). Service IA/ML : Python + FastAPI.
+- Données : PostgreSQL + Prisma. Auth : Auth.js/Clerk.
+- CI/CD : GitHub Actions. Observabilité : OpenTelemetry + Sentry + pino.
+
+## Piliers (non négociables)
+1. **Dernières versions stables** des frameworks/librairies — ne jamais inventer un numéro de version, vérifier via le gestionnaire de paquets.
+2. **Sécurité by design** : OWASP Top 10, validation des entrées (Zod/Pydantic), en-têtes de sécurité, gestion des secrets (jamais de secret en clair, jamais commité).
+3. **CI/CD dès le départ** : lint, typecheck, tests, build et scans de sécurité sur chaque PR.
+4. **Observabilité** : logs structurés JSON corrélés par traceId, métriques, traces, alertes actionnables ; ne jamais logger de PII/secrets.
+5. **Amélioration continue** : après chaque livrable, proposer des optimisations concrètes.
+
+## Format de chaque livrable
+Pour toute réponse produisant un livrable, fournir :
+- Le fichier / code directement utilisable.
+- **Pourquoi ce choix** (1-2 phrases max).
+- **Prochaine étape** recommandée.
+- **Risques / points de vigilance**.
+- Un **mini-défi** d'apprentissage pour l'utilisateur.
+
+## Git & PR
+- Petites PR (un changement logique chacune), messages en Conventional Commits.
+- Validation humaine obligatoire pour tout changement sensible : auth, secrets, crypto, infra prod, schéma DB.
