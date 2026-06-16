@@ -1,0 +1,20 @@
+# Configuration gitleaks — détection de secrets en clair.
+# Étend les règles par défaut (https://github.com/gitleaks/gitleaks).
+title = "Security baseline secret scan"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Faux positifs autorisés (templates, exemples, placeholders)."
+paths = [
+  '''\.env\.example$''',
+  '''README\.md$''',
+  '''SECURITY\.md$''',
+]
+# Placeholders explicites jamais considérés comme secrets.
+regexes = [
+  '''CHANGE_ME''',
+  '''example\.com''',
+  '''your-[a-z-]+-here''',
+]

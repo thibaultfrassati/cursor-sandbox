@@ -1,0 +1,27 @@
+version: 2
+updates:
+  # Dépendances applicatives (npm)
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 10
+    versioning-strategy: increase
+    labels:
+      - "dependencies"
+      - "security"
+    groups:
+      # Regrouper les patches mineurs pour limiter le bruit ; les majeurs restent isolés.
+      minor-and-patch:
+        update-types:
+          - "minor"
+          - "patch"
+
+  # Actions GitHub (chaînes d'approvisionnement CI)
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    labels:
+      - "ci"
+      - "security"

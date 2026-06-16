@@ -1,0 +1,34 @@
+{
+  "name": "cursor-sandbox",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Sandbox avec fondation de sécurité by design (OWASP Top 10:2021).",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint",
+    "typecheck": "tsc --noEmit",
+    "audit": "npm audit --audit-level=high",
+    "sbom": "cyclonedx-npm --output-file sbom.json",
+    "secrets:scan": "gitleaks detect --config .gitleaks.toml --redact --verbose"
+  },
+  "dependencies": {
+    "next": "^14.2.5",
+    "next-auth": "^5.0.0-beta.20",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@cyclonedx/cyclonedx-npm": "^1.19.3",
+    "@types/node": "^20.14.10",
+    "@types/react": "^18.3.3",
+    "eslint": "^8.57.0",
+    "eslint-config-next": "^14.2.5",
+    "typescript": "^5.5.3"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
