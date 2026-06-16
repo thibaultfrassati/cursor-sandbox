@@ -1,0 +1,25 @@
+# gitleaks configuration — secret scanning (pre-commit + CI).
+# Run: `gitleaks detect --config .gitleaks.toml --redact -v`
+title = "Project gitleaks config"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Files and paths that should not trigger findings."
+paths = [
+  '''(^|/)\.env\.example$''',
+  '''(^|/)README\.md$''',
+  '''(^|/)SECURITY\.md$''',
+  '''(^|/)docs/.*\.md$''',
+]
+regexes = [
+  '''replace-me''',
+  '''example\.com''',
+]
+
+[[rules]]
+id = "generic-jwt"
+description = "JWT-like token"
+regex = '''eyJ[A-Za-z0-9_\-]{10,}\.[A-Za-z0-9_\-]{10,}\.[A-Za-z0-9_\-]{10,}'''
+tags = ["jwt"]
