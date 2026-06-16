@@ -1,0 +1,20 @@
+# Configuration gitleaks — détection de secrets en clair.
+# Étend les règles par défaut, puis ajoute des garde-fous projet.
+title = "Security baseline — gitleaks config"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Faux secrets de documentation / exemples"
+paths = [
+  '''\.env\.example$''',
+  '''(^|/)README\.md$''',
+  '''(^|/)docs/security/.*\.md$''',
+]
+# Marqueurs explicites de valeurs factices à ignorer.
+regexes = [
+  '''replace-with-[a-z-]+''',
+  '''CHANGE_ME''',
+  '''your-[a-z-]+-here''',
+]
