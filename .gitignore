@@ -1,0 +1,45 @@
+# ---- Secrets : NE JAMAIS commiter ----
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx
+secrets/
+.secret
+.doppler/
+
+# ---- Node / Next.js ----
+node_modules/
+.next/
+out/
+dist/
+build/
+coverage/
+.nyc_output/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# ---- IDE / OS ----
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+
+# ---- Tests / Cache ----
+.cache/
+.turbo/
+.eslintcache
+.tsbuildinfo
+
+# ---- SBOM / scans (générés en CI, on garde l'artefact CI pas le local) ----
+sbom.json
+gitleaks-report.json
+codeql-results.sarif
