@@ -1,0 +1,21 @@
+# Configuration gitleaks : on étend les règles par défaut + faux positifs locaux.
+[extend]
+useDefault = true
+
+[[rules]]
+id = "generic-high-entropy"
+description = "High-entropy string near sensitive keywords"
+regex = '''(?i)(secret|token|api[_-]?key|password)\s*[:=]\s*['"][A-Za-z0-9+/=_-]{24,}['"]'''
+tags = ["secret"]
+
+[allowlist]
+description = "Faux positifs autorisés"
+paths = [
+  '''\.env\.example$''',
+  '''SECURITY\.md$''',
+  '''security/.*\.example\.ts$''',
+]
+regexes = [
+  '''replace-me''',
+  '''your-tenant\.example\.com''',
+]
