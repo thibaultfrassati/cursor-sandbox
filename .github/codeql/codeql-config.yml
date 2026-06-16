@@ -1,0 +1,12 @@
+name: "CodeQL security profile"
+
+queries:
+  - uses: security-and-quality
+
+paths-ignore:
+  - "**/*.md"
+  - "**/dist/**"
+  - "**/build/**"
+  - "**/.next/**"
+  - "**/coverage/**"
+  - "**/node_modules/**"

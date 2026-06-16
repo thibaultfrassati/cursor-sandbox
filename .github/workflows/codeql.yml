@@ -1,0 +1,56 @@
+name: CodeQL
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  detect-javascript-typescript:
+    name: Detect JavaScript or TypeScript
+    runs-on: ubuntu-latest
+    outputs:
+      has-code: ${{ steps.detect.outputs.has-code }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Detect supported source files
+        id: detect
+        shell: bash
+        run: |
+          if git ls-files '*.js' '*.jsx' '*.mjs' '*.cjs' '*.ts' '*.tsx' | sed -n '1q' | grep -q .; then
+            echo "has-code=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "has-code=false" >> "$GITHUB_OUTPUT"
+          fi
+
+  analyze:
+    name: Analyze JavaScript and TypeScript
+    needs: detect-javascript-typescript
+    if: needs.detect-javascript-typescript.outputs.has-code == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+      contents: read
+      security-events: write
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Initialize CodeQL
+        uses: github/codeql-action/init@v3
+        with:
+          languages: javascript-typescript
+          config-file: ./.github/codeql/codeql-config.yml
+
+      - name: Autobuild
+        uses: github/codeql-action/autobuild@v3
+
+      - name: Perform CodeQL analysis
+        uses: github/codeql-action/analyze@v3
