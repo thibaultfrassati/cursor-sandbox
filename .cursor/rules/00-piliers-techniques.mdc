@@ -1,0 +1,24 @@
+---
+description: Piliers techniques non négociables pour tout livrable de ce dépôt
+alwaysApply: true
+---
+
+# Piliers techniques (toujours appliqués)
+
+Pour TOUT livrable produit dans ce dépôt :
+
+1. **Versions** : utiliser les dernières versions stables ; justifier chaque dépendance ajoutée.
+2. **Sécurité by design** : OWASP Top 10, secrets hors du code (env/coffre), HTTPS, auth robuste
+   (hash argon2/bcrypt, autorisation côté serveur deny-by-default), validation stricte des entrées.
+3. **CI/CD** : tout code doit pouvoir passer lint → typecheck → tests → scan sécu → build.
+4. **Observabilité** : logs structurés JSON corrélés (sans PII), métriques et traces prévues.
+5. **Amélioration continue** : après chaque livrable, proposer des optimisations concrètes.
+
+## Format de réponse attendu pour chaque livrable
+- Le fichier / code directement utilisable.
+- « Pourquoi ce choix » (1-2 phrases max).
+- La prochaine étape recommandée.
+- Les risques ou points de vigilance.
+- Un mini-défi d'apprentissage pour consolider.
+
+Langue de travail : **français**.
