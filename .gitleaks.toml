@@ -1,0 +1,22 @@
+# Gitleaks configuration — secret scanning.
+# Extends the upstream default ruleset and adds project-specific allow-listing.
+title = "cursor-sandbox gitleaks config"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Global allowlist for non-secret placeholders and templates"
+paths = [
+  '''\.env\.example$''',
+  '''(^|/)README\.md$''',
+  '''(^|/)SECURITY\.md$''',
+  '''(^|/)package-lock\.json$''',
+]
+regexes = [
+  # Allow empty assignments in templates (KEY= with no value).
+  '''AUTH_SECRET=\s*$''',
+  '''AUTH_OIDC_CLIENT_SECRET=\s*$''',
+  # Allow obvious placeholders.
+  '''(?i)(your|example|placeholder|changeme|dummy)[-_]?(secret|token|key)''',
+]
