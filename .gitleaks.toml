@@ -1,0 +1,29 @@
+# Gitleaks configuration — scan de secrets (https://github.com/gitleaks/gitleaks)
+# Hérite du jeu de règles par défaut et y ajoute des règles/allowlist projet.
+
+title = "cursor-sandbox gitleaks config"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Faux secrets / modèles autorisés"
+paths = [
+  '''\.env\.example$''',
+  '''(^|/)README\.md$''',
+  '''(^|/)SECURITY\.md$''',
+  '''(^|/)docs/''',
+]
+regexes = [
+  '''CHANGE_ME''',
+  '''your-idp\.example\.com''',
+  '''example\.com''',
+]
+
+[[rules]]
+id = "generic-auth-secret"
+description = "Secret Auth.js potentiellement committé"
+regex = '''(?i)AUTH_SECRET\s*[:=]\s*['\"]?[A-Za-z0-9+/]{16,}={0,2}['\"]?'''
+tags = ["auth", "secret"]
+[rules.allowlist]
+regexes = ['''AUTH_SECRET\s*=\s*$''']
