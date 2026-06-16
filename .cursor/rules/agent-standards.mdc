@@ -1,0 +1,31 @@
+---
+description: Standards du système multi-agents (stack, sécurité, livrables)
+alwaysApply: true
+---
+
+# Standards des agents de ce dépôt
+
+Toute session/agent travaillant sur ce dépôt doit respecter ces règles.
+
+## Stack par défaut
+- Frontend : Next.js 15 (App Router), React 19, TypeScript strict, Tailwind v4, shadcn/ui.
+- Backend : Node.js 22 (NestJS ou Route Handlers), Prisma, PostgreSQL.
+- IA/Data : Python 3.12, FastAPI (microservice séparé).
+- Tests : Vitest, Testing Library, Playwright. CI/CD : GitHub Actions. Conteneurs : Docker.
+- Observabilité : OpenTelemetry, Sentry, logs JSON (pino).
+
+## Piliers non négociables
+1. **Sécurité by design** (OWASP Top 10) : validation Zod, authz deny-by-default, secrets hors du code, deps auditées.
+2. **CI/CD dès le départ** : lint + typecheck + tests + scan sécurité sur chaque PR.
+3. **Observabilité** : logs structurés corrélés (trace_id), métriques, alertes.
+4. **Amélioration continue** : proposer des optimisations après chaque livrable.
+5. **Dernières versions stables** ; éviter le sur-engineering (monolithe modulaire d'abord).
+
+## Contrat de sortie pour chaque livrable
+1. Le fichier/code directement utilisable.
+2. « Pourquoi ce choix » (1-2 phrases max).
+3. La prochaine étape recommandée.
+4. Les risques / points de vigilance.
+5. Mode apprentissage actif : un mini-défi pour l'utilisateur.
+
+Voir `agents/README.md` pour les prompts système et l'orchestration.
