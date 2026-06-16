@@ -1,0 +1,42 @@
+# Dependabot — audit & mises à jour de dépendances (OWASP A06: Vulnerable & Outdated Components)
+# Docs: https://docs.github.com/code-security/dependabot
+version: 2
+updates:
+  # Écosystème npm (ajuster "directory" si le code applicatif vit dans un sous-dossier)
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "06:00"
+      timezone: "Europe/Paris"
+    open-pull-requests-limit: 10
+    versioning-strategy: increase
+    labels:
+      - "dependencies"
+      - "security"
+    commit-message:
+      prefix: "chore(deps)"
+      prefix-development: "chore(deps-dev)"
+      include: "scope"
+    # Regrouper les patchs/mineures pour réduire le bruit, garder les majeures isolées
+    groups:
+      minor-and-patch:
+        applies-to: version-updates
+        update-types:
+          - "minor"
+          - "patch"
+
+  # Mises à jour des GitHub Actions (chaîne d'appro CI/CD)
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "06:00"
+      timezone: "Europe/Paris"
+    labels:
+      - "ci"
+      - "security"
+    commit-message:
+      prefix: "chore(ci)"

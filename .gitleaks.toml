@@ -1,0 +1,18 @@
+# Configuration gitleaks — détection de secrets en clair dans le repo et l'historique.
+# Étend le jeu de règles par défaut (clés cloud, tokens OAuth, clés privées, etc.).
+title = "gitleaks config — cursor-sandbox"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Faux positifs autorisés (placeholders de documentation)"
+# Ne pas alerter sur les fichiers d'exemple qui ne contiennent que des valeurs factices
+paths = [
+  '''\.env\.example$''',
+  '''(.*?)(README|SECURITY)\.md$''',
+]
+# Valeurs factices explicites tolérées
+regexes = [
+  '''(?i)(your[-_]?secret|changeme|placeholder|example|xxxx+|dummy)''',
+]
