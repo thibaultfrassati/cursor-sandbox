@@ -1,0 +1,11 @@
+title = "gitleaks config — cursor-sandbox"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Fichiers autorisés à contenir des motifs ressemblant à des secrets"
+paths = [
+  '''\.env\.example$''',
+  '''README\.md$''',
+]
