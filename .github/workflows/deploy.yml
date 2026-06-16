@@ -1,0 +1,40 @@
+name: Deploy
+
+# Déploiement déclenché après un merge sur main. Cet exemple construit l'image
+# et laisse un emplacement clair pour brancher votre cible (Vercel, AWS, etc.).
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Déploiement (production)
+    runs-on: ubuntu-latest
+    environment:
+      name: production
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+
+      # --- Brancher ICI votre cible de déploiement ---
+      # Exemple Vercel:
+      #   - run: pnpm dlx vercel deploy --prod --token=${{ secrets.VERCEL_TOKEN }}
+      # Exemple Docker + registry:
+      #   - run: docker build -t $REGISTRY/app:${{ github.sha }} .
+      #   - run: docker push $REGISTRY/app:${{ github.sha }}
+      - name: Placeholder de déploiement
+        run: echo "Configurer la cible de déploiement (Vercel/AWS/Docker) avec des secrets GitHub."
